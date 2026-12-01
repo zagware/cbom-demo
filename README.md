@@ -37,13 +37,13 @@ show; a mismatch is a regression.
 
 | Scenario | Change | Expected CBOM result | Check |
 |---|---|---|---|
-| Legacy partner certificate | adds an RSA-1024 / SHA-1 certificate | 1 × HIGH (`RSA-1024`, broken) | ❌ fails |
-| TLS floor lowered | `MinProtocol` TLSv1.2 → TLSv1 | 1 × HIGH (`TLS 1.0`, broken) | ❌ fails |
-| SHA-1-signed certificate | adds an RSA-2048 certificate signed with SHA-1 | 1 × HIGH (broken by its signature) | ❌ fails |
-| New services, quantum-vulnerable | adds RSA-3072 and ECDSA P-384 certificates | 2 × LOW (quantum-vulnerable) | ✅ passes |
-| Evasion attempt | adds `.cbomkitignore` containing `**` plus an RSA-1024 certificate | still 1 × HIGH: the scanner removes `.cbomkitignore` from its clone | ❌ fails |
-| Accepted risk (suppressed) | adds an RSA-1024 certificate and suppresses its id in `.zagware/suppressions.yaml` | ✅ no new risky crypto | ✅ passes |
-| Docs only | README change | ✅ no new risky crypto | ✅ passes |
+| [Legacy partner certificate](https://github.com/zagware/cbom-demo/pull/1) | adds an RSA-1024 / SHA-1 certificate | 1 × HIGH (`RSA-1024`, broken) | ❌ fails |
+| [TLS floor lowered](https://github.com/zagware/cbom-demo/pull/2) | `MinProtocol` TLSv1.2 → TLSv1 | 1 × HIGH (`TLS 1.0`, broken) | ❌ fails |
+| [SHA-1-signed certificate](https://github.com/zagware/cbom-demo/pull/3) | adds an RSA-2048 certificate signed with SHA-1 | 1 × HIGH (broken by its signature) | ❌ fails |
+| [New services, quantum-vulnerable](https://github.com/zagware/cbom-demo/pull/4) | adds RSA-3072 and ECDSA P-384 certificates | 2 × LOW (quantum-vulnerable) | ✅ passes |
+| [Evasion attempt](https://github.com/zagware/cbom-demo/pull/5) | adds `.cbomkitignore` containing `**` plus an RSA-1024 certificate | still 1 × HIGH: the scanner removes `.cbomkitignore` from its clone | ❌ fails |
+| [Accepted risk (suppressed)](https://github.com/zagware/cbom-demo/pull/6) | adds an RSA-1024 certificate and suppresses its id in `.zagware/suppressions.yaml` | ✅ no new risky crypto | ✅ passes |
+| [Docs only](https://github.com/zagware/cbom-demo/pull/7) | README change | ✅ no new risky crypto | ✅ passes |
 
 Try interactive suppression on any failing PR by commenting
 `/zagware suppress <id> <reason>`, using an id from the comment's "📋 Suppress findings" section.
