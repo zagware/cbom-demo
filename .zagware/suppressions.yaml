@@ -1,0 +1,3 @@
+# Zagware Scanner — Suppressions
+# Findings listed here are excluded from the PR diff. See
+# https://github.com/zagware/zagware-scanner#suppressions
