@@ -1,3 +1,7 @@
 # Zagware Scanner — Suppressions
 # Findings listed here are excluded from the PR diff. See
 # https://github.com/zagware/zagware-scanner#suppressions
+
+- id: 32e43d66d34e5036c3114b4137cf7c164f86fc66305536406e59dde09d51f185
+  reason: "Isolated lab appliance; retired in Q2. Accepted by security review SR-142."
+  expires: "2027-06-30"
