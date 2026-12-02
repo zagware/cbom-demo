@@ -57,6 +57,11 @@ show; a mismatch is a regression.
 | [Go: payments client](https://github.com/zagware/cbom-demo/pull/10) | `tls.Config{MinVersion: tls.VersionTLS10}`, `des.NewTripleDESCipher`, `rsa.GenerateKey(rand.Reader, 1024)` | 3 × HIGH (`TLS 1.0`, `3DES`, `RSA-1024`) | ❌ fails |
 | [Go: post-quantum TLS](https://github.com/zagware/cbom-demo/pull/11) | TLS 1.3 with `CurvePreferences: X25519MLKEM768`, `mlkem.GenerateKey768` | 1 × INFO (`TLS 1.3`), plus ML-KEM and hybrid KEM counted as quantum-resistant | ✅ passes |
 | [Deploy SSH key](https://github.com/zagware/cbom-demo/pull/12) | adds an `ssh-rsa` 1024-bit **public** key | 1 × HIGH (`RSA-1024` public key) | ❌ fails |
+| [Java: legacy card vault](https://github.com/zagware/cbom-demo/pull/13) | `Cipher.getInstance("AES/ECB/PKCS5Padding")`, `MessageDigest.getInstance("SHA-1")`, RSA `KeyPairGenerator` with `initialize(1024)` | 3 × HIGH (`AES-ECB`, `SHA-1`, `RSA-1024`) | ❌ fails |
+| [Kotlin: envelope encryption](https://github.com/zagware/cbom-demo/pull/14) | `RSA/ECB/OAEPWithSHA-256AndMGF1Padding`, `AES/GCM/NoPadding` with `init(256)`, EC `secp384r1` | 2 × LOW (`RSA`, reported without ECB; `ECDSA-P-384`), 1 × INFO (`AES-GCM`: the cipher call does not carry the key size) | ✅ passes |
+| [JDK policy re-enables TLS 1.0/1.1](https://github.com/zagware/cbom-demo/pull/15) | `java.security` whose `jdk.tls.disabledAlgorithms` no longer lists `TLSv1`, `TLSv1.1` | 2 × HIGH (`TLS 1.0`, `TLS 1.1` permitted) | ❌ fails |
+| [Node: legacy session](https://github.com/zagware/cbom-demo/pull/16) | `createHash('md5')`, `createCipheriv('des-ede3-cbc', …)`, `jwt.verify(…, { algorithms: ['HS256', 'none'] })` | 3 × HIGH (`MD5`, `3DES-CBC`, `JWT-none`) | ❌ fails |
+| [TypeScript: WebCrypto keys](https://github.com/zagware/cbom-demo/pull/17) | `subtle.generateKey` for RSA-OAEP 4096 / SHA-384, AES-GCM 256 and ECDSA P-384 | 2 × LOW (`RSA-4096`, `ECDSA-P-384`), plus 2 inventory-only assets | ✅ passes |
 
 Try interactive suppression on any failing PR by commenting
 `/zagware suppress <id> <reason>`, using an id from the comment's "📋 Suppress findings" section.
