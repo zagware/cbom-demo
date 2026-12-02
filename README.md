@@ -62,6 +62,20 @@ show; a mismatch is a regression.
 | [JDK policy re-enables TLS 1.0/1.1](https://github.com/zagware/cbom-demo/pull/15) | `java.security` whose `jdk.tls.disabledAlgorithms` no longer lists `TLSv1`, `TLSv1.1` | 2 × HIGH (`TLS 1.0`, `TLS 1.1` permitted) | ❌ fails |
 | [Node: legacy session](https://github.com/zagware/cbom-demo/pull/16) | `createHash('md5')`, `createCipheriv('des-ede3-cbc', …)`, `jwt.verify(…, { algorithms: ['HS256', 'none'] })` | 3 × HIGH (`MD5`, `3DES-CBC`, `JWT-none`) | ❌ fails |
 | [TypeScript: WebCrypto keys](https://github.com/zagware/cbom-demo/pull/17) | `subtle.generateKey` for RSA-OAEP 4096 / SHA-384, AES-GCM 256 and ECDSA P-384 | 2 × LOW (`RSA-4096`, `ECDSA-P-384`), plus 2 inventory-only assets | ✅ passes |
+| [C#: legacy payment tokens](https://github.com/zagware/cbom-demo/pull/18) | `MD5.Create()`, `Aes.Create()` with `aes.Mode = CipherMode.ECB`, `SslProtocols.Tls11` | 3 × HIGH (`MD5`, `AES-ECB`, `TLS 1.1`) | ❌ fails |
+| [Rust: device keys](https://github.com/zagware/cbom-demo/pull/19) | `RsaPrivateKey::new(&mut OsRng, 1024)`, `ecb::Encryptor::<Aes128>` | 2 × HIGH (`RSA-1024`, `AES-128-ECB`) | ❌ fails |
+| [C: legacy TLS gateway](https://github.com/zagware/cbom-demo/pull/20) | OpenSSL `EVP_des_ede3_cbc()`, `SSL_CTX_set_min_proto_version(ctx, TLS1_VERSION)` | 2 × HIGH (`3DES-CBC`, `TLS 1.0`) | ❌ fails |
+| [PHP: legacy login](https://github.com/zagware/cbom-demo/pull/21) | `md5($password)`, `openssl_encrypt(…, 'des-ede3-cbc', …)` | 2 × HIGH (`MD5`, `3DES-CBC`) | ❌ fails |
+| [Ruby: partner API](https://github.com/zagware/cbom-demo/pull/22) | `OpenSSL::PKey::RSA.new(1024)`, `JWT.decode(…, algorithm: 'none')` | 2 × HIGH (`RSA-1024`, `JWT-none`) | ❌ fails |
+
+### Infrastructure, policy and dependencies (Zagware detectors, 3.9.0)
+
+| Scenario | Change | Expected CBOM result | Check |
+|---|---|---|---|
+| [Terraform: edge load balancer](https://github.com/zagware/cbom-demo/pull/23) | `ssl_policy = "ELBSecurityPolicy-2016-08"`, KMS key `RSA_3072` | 1 × HIGH (`TLS 1.0`: the policy's minimum), 1 × LOW (`RSA-3072`) | ❌ fails |
+| [Python: ETag hashing (heuristic)](https://github.com/zagware/cbom-demo/pull/24) | `etag = hashlib.md5(body).hexdigest()`, `hashlib.sha1(body, usedforsecurity=False)` | 2 × INFO, marked "likely non-security use (heuristic)" | ✅ passes |
+| [Repo CBOM policy](https://github.com/zagware/cbom-demo/pull/25) | `.zagware/cbom-policy.yaml` with `SHA-1: none` and `RSA: HIGH`, plus a SHA-1 git object id and an RSA-3072 key | 1 × HIGH (`RSA-3072`, "repo policy"); SHA-1 inventory only; the comment states the overrides. Passes: the gate is status-based | ✅ passes |
+| [Crypto dependencies](https://github.com/zagware/cbom-demo/pull/26) | `requirements.txt` with `cryptography` and `pycrypto` | ✅ no new risky crypto; "📚 2 cryptography libraries among this PR's dependencies" (inventory only) | ✅ passes |
 
 Try interactive suppression on any failing PR by commenting
 `/zagware suppress <id> <reason>`, using an id from the comment's "📋 Suppress findings" section.
