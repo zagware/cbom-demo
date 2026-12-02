@@ -1,0 +1,4 @@
+# Repository CBOM policy (zagware-scanner 3.9.0+).
+overrides:
+  SHA-1: none   # git object ids; reviewed 2026-12, see SECURITY.md
+  RSA: HIGH     # we are migrating off RSA; make every new use visible
