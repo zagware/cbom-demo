@@ -4,8 +4,8 @@ End-to-end test bed and demo for the **CBOM (cryptography inventory)** engine in
 [zagware-scanner](https://github.com/zagware/zagware-scanner#cryptography-inventory-cbom).
 
 > Everything cryptographic in this repository is **deliberately weak test material**: self-signed
-> certificates for `*.demo.zagware.test`, generated for this repo only. No private keys are
-> committed.
+> certificates for `*.demo.zagware.test` and, in one scenario branch, demo private keys, all
+> generated for this repo only.
 
 ## How it works
 
@@ -28,6 +28,7 @@ scanner build, bump `SCANNER_REF` and push. Every open demo PR re-runs when it i
 | `deploy/tls/edge.crt` | ECDSA P-256 certificate | acceptable · quantum-vulnerable (LOW) |
 | `config/openssl.cnf` | `MinProtocol = TLSv1.2` | acceptable · quantum unknown (INFO) |
 | `app/server.py` | `ssl.TLSVersion.TLSv1_2` (Python detector) | acceptable · quantum unknown (INFO) |
+| `app/legacy/partner_export.py` | MD5 link signing and DES-CBC (Python detector) | broken (HIGH), so the refactor, rename and removal scenarios have something to change |
 
 These are present in the base branch, so no PR reports them as new.
 
@@ -77,6 +78,79 @@ show; a mismatch is a regression.
 | [Repo CBOM policy](https://github.com/zagware/cbom-demo/pull/25) | `.zagware/cbom-policy.yaml` with `SHA-1: none` and `RSA: HIGH`, plus a SHA-1 git object id and an RSA-3072 key | 1 × HIGH (`RSA-3072`, "repo policy"); SHA-1 inventory only; the comment states the overrides. Passes: the gate is status-based | ✅ passes |
 | [Crypto dependencies](https://github.com/zagware/cbom-demo/pull/26) | `requirements.txt` with `cryptography` and `pycrypto` | ✅ no new risky crypto; "📚 2 cryptography libraries among this PR's dependencies" (inventory only) | ✅ passes |
 
+### End-to-end set (3.9.1)
+
+Each scenario's exact expectation (new findings with file and line, check result, libraries, files
+not inspected) is in [`scenarios.json`](scenarios.json).
+
+#### No false positives: crypto-sounding code that is not crypto
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [Python: warehouse sync (crypto-sounding names, strong crypto only)](https://github.com/zagware/cbom-demo/pull/27) | md5_checksum columns, the Des Moines site code, the RSA region code and a 'Cipher' product class are business vocabulary. The only cryptography is HMAC-SHA-512, scrypt, ChaCha20-Poly1305 and the CSPRNG. | no new risky crypto | ✅ passes |
+| [Java: Cipher Insights report (crypto-sounding names, strong crypto only)](https://github.com/zagware/cbom-demo/pull/28) | A domain class called Cipher with getInstance(), DES/RC4/RSA as business codes, a sha1 URL and Base64 'encryption'. Real crypto: SHA-512, HmacSHA512, PBKDF2WithHmacSHA512, SecureRandom. | no new risky crypto | ✅ passes |
+| [TypeScript: Cipher Insights export widget and its WebCrypto test double](https://github.com/zagware/cbom-demo/pull/29) | The test double's 'SHA-1' is a fixture-table lookup on a provider object, not a hash. Real crypto: SHA-512, HMAC-SHA-512, randomUUID. | no new risky crypto | ✅ passes |
+| [C#: Cipher Insights report (crypto-sounding names, strong crypto only)](https://github.com/zagware/cbom-demo/pull/30) | Insights.Cipher is a domain class; DES/RC4/RSA are business codes. Real crypto: SHA512, HMACSHA512, PBKDF2-SHA512, RandomNumberGenerator. | no new risky crypto | ✅ passes |
+| [PHP: Cipher Insights report (crypto-sounding names, strong crypto only)](https://github.com/zagware/cbom-demo/pull/31) | Real crypto: hash('sha512'), hash_hmac('sha512'), Argon2id, random_bytes. | no new risky crypto | ✅ passes |
+| [Go: Cipher Insights report (crypto-sounding names, strong crypto only)](https://github.com/zagware/cbom-demo/pull/32) | Real crypto: SHA-512, HMAC-SHA-512, ML-KEM-1024, crypto/rand. | no new risky crypto | ✅ passes |
+
+#### Heuristics, diffing and multi-language PRs
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [Python: cache LDAP binds; ETags for staff avatars](https://github.com/zagware/cbom-demo/pull/33) | The bind cache is keyed on MD5(username:password) and the avatar ETag on MD5(body). Only the second is a non-security use. | 1 × HIGH (`MD5`); 1 × INFO (`MD5`) | ❌ fails |
+| [Refactor the Northwind export for the settlement-service split](https://github.com/zagware/cbom-demo/pull/34) | Typed settings, logging and reordered functions. The cryptography is unchanged, so this PR adds no new crypto even though every line moved. | no new risky crypto | ✅ passes |
+| [Move the Northwind export to app/partners/](https://github.com/zagware/cbom-demo/pull/35) | A pure rename: the legacy MD5/DES code is not new, but the CBOM identity includes the file path, so it is reported as new at its new path. | 2 × HIGH (`DES-CBC`, `MD5`) | ❌ fails |
+| [Northwind export: drop MD5 link signing and DES (PLAT-2211)](https://github.com/zagware/cbom-demo/pull/36) | Links are signed with HMAC-SHA-512; the CSV is no longer encrypted here. | no new risky crypto | ✅ passes |
+| [Checkout v2 across services (Python, Go, Java, TypeScript, Ruby)](https://github.com/zagware/cbom-demo/pull/37) | Receipt codes (SHA-1), card fingerprints (MD5), gift-card vault (3DES), device-bound sessions (ECDSA P-256) and webhook verification (HMAC-SHA-256). | 3 × HIGH (`3DES-CBC`, `MD5`, `SHA-1`); 2 × LOW (`ECDSA-P-256`, `ECDSA`) | ❌ fails |
+
+#### Robustness (3.9.1): files the detectors cannot inspect
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [Commit the built checkout Lambda bundle](https://github.com/zagware/cbom-demo/pull/38) | The deploy job cannot reach the private npm registry, so the esbuild output (1.2 MB) is committed. It is over the detectors' 1 MiB per-file cap. | no new risky crypto; 🚫 not inspected: `web/checkout-lambda/dist/handler.js` | ✅ passes |
+| [Add the TlsConfigParser fuzz crash reproducer (FUZZ-219)](https://github.com/zagware/cbom-demo/pull/39) | 20,000 unclosed setEnabledProtocols( calls after one complete one: the input that used to blow the parser's stack. Kept verbatim as a regression input. | 1 × HIGH (`TLS 1.0`) | ❌ fails |
+| [Import the logistics partner's customer drop (Latin-1 file name)](https://github.com/zagware/cbom-demo/pull/40) | The file name is not valid UTF-8; git stores it byte for byte. | 1 × HIGH (`MD5`) | ❌ fails |
+
+#### Suppressions, keys, Keccak and post-quantum
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [C#: skip supplier photos we already have (CDN Content-MD5)](https://github.com/zagware/cbom-demo/pull/41) | MD5 is fixed by the CDN's object metadata; accepted in SR-351 and suppressed in .zagware/suppressions.yaml. | no new risky crypto | ✅ passes |
+| [Dev stack: commit the fake IdP and payments-simulator signing keys](https://github.com/zagware/cbom-demo/pull/42) | DEMO KEYS generated for this repo only. Committing a private key is exactly what this PR demonstrates should be caught. | 2 × LOW (`ECDSA-P-256`, `RSA-2048`) | ❌ fails (Secrets: a private key in a public repository; CBOM alone would pass) |
+| [Go: derive Ethereum deposit addresses (Keccak-256)](https://github.com/zagware/cbom-demo/pull/43) | Go: derive Ethereum deposit addresses (Keccak-256) | 1 × INFO (`Keccak-256`) | ✅ passes |
+| [Java: post-quantum contract archive (ML-KEM-1024, ML-DSA-87)](https://github.com/zagware/cbom-demo/pull/47) | Bouncy Castle's FIPS 203/204 implementations with HKDF-SHA-512. | no new risky crypto | ✅ passes |
+| [Accept unsigned JWTs: internal gateway (C#) and support impersonation (PHP)](https://github.com/zagware/cbom-demo/pull/52) | ValidAlgorithms includes "none"; lcobucci/jwt forUnsecuredSigner(). | 2 × HIGH (`JWT-none`) | ❌ fails |
+
+#### Infrastructure as code
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [CloudFormation: spring campaign site behind CloudFront](https://github.com/zagware/cbom-demo/pull/44) | ViewerCertificate has no MinimumProtocolVersion, so CloudFront allows TLSv1. | 1 × HIGH (`TLS 1.0`) | ❌ fails |
+| [Azure: partner portal App Service and statement-signing key](https://github.com/zagware/cbom-demo/pull/45) | RSA-2048 Key Vault key; the App Service keeps minTlsVersion 1.0 for a partner. | 1 × HIGH (`TLS 1.0`); 1 × LOW (`RSA-2048`) | ❌ fails |
+| [GCP: EU storefront SSL policy and Cloud KMS keys](https://github.com/zagware/cbom-demo/pull/46) | RSA_SIGN_PKCS1_2048_SHA256 signing key, default AES-256-GCM encryption key, and an SSL policy without min_tls_version (GCP default TLS 1.0). | 1 × HIGH (`TLS 1.0`); 1 × LOW (`RSA-2048`); 1 × INFO (`SHA-256`) | ❌ fails |
+
+#### Dependency inventory
+
+| Scenario | What it shows | Expected CBOM result | Check |
+|---|---|---|---|
+| [Wallet web: add signing, password and JWT dependencies](https://github.com/zagware/cbom-demo/pull/48) | @noble/curves, bcryptjs, jsonwebtoken and tweetnacl, with package-lock.json. | no new risky crypto; 📚 6 crypto libraries | ✅ passes |
+| [Go: encrypted nightly backups with age](https://github.com/zagware/cbom-demo/pull/49) | go.mod/go.sum bring in filippo.io/age, golang-jwt/jwt/v5 and x/crypto. | no new risky crypto; 📚 4 crypto libraries | ✅ passes |
+| [Rust: seal device configuration bundles](https://github.com/zagware/cbom-demo/pull/50) | Cargo.lock brings in RustCrypto argon2, chacha20poly1305, hmac and sha2. | no new risky crypto; 📚 6 crypto libraries | ✅ passes |
+| [Java: partner statements service dependencies](https://github.com/zagware/cbom-demo/pull/51) | pom.xml with Bouncy Castle, Nimbus JOSE+JWT and Spring Security Crypto. | no new risky crypto; 📚 3 crypto libraries | ✅ passes |
+
 Try interactive suppression on any failing PR by commenting
 `/zagware suppress <id> <reason>`, using an id from the comment's "📋 Suppress findings" section.
 The workflow commits the suppression to the PR branch and re-scans.
+
+## Verifying the demo
+
+[`scripts/verify_prs.py`](scripts/verify_prs.py) reads every PR's latest scan comment and check
+result with `gh` and compares them with [`scenarios.json`](scenarios.json): the exact set of new
+findings (severity, asset, file and line), pass or fail, and the policy, library and
+not-inspected notes. It prints one row per PR and exits 1 on any mismatch.
+
+```bash
+scripts/verify_prs.py            # every scenario
+scripts/verify_prs.py --pr 33    # one PR
+```

@@ -1,0 +1,857 @@
+[
+  {
+    "pr": 1,
+    "branch": "demo/legacy-partner-cert",
+    "title": "Add legacy partner mTLS certificate",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024 (partner-legacy.demo.zagware.test)",
+        "file": "deploy/tls/partner-legacy.crt",
+        "line": null
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 2,
+    "branch": "demo/tls-floor-lowered",
+    "title": "Lower the TLS floor to TLSv1 for legacy clients",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "config/openssl.cnf",
+        "line": null
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 3,
+    "branch": "demo/sha1-signed-cert",
+    "title": "Add payments gateway certificate (SHA-1 signed)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "RSA-2048 (payments-sha1.demo.zagware.test)",
+        "file": "deploy/tls/payments.crt",
+        "line": null
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 4,
+    "branch": "demo/new-services-quantum-vulnerable",
+    "title": "Add billing (ECDSA P-384) and reports (RSA-3072) certificates",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "LOW",
+        "asset": "ECDSA-P-384 (billing.demo.zagware.test)",
+        "file": "deploy/tls/billing.crt",
+        "line": null
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-3072 (reports.demo.zagware.test)",
+        "file": "deploy/tls/reports.crt",
+        "line": null
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 5,
+    "branch": "demo/evasion-cbomkitignore",
+    "title": "Add vendor certificate and a .cbomkitignore",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024 (vendor-hidden.demo.zagware.test)",
+        "file": "deploy/tls/vendor.crt",
+        "line": null
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 6,
+    "branch": "demo/accepted-risk-suppressed",
+    "title": "Add lab RSA-1024 certificate (accepted risk, suppressed)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 7,
+    "branch": "demo/docs-only",
+    "title": "Document the TLS certificate inventory",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 8,
+    "branch": "demo/python-legacy-token-auth",
+    "title": "Python: legacy session ids and token verification",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "JWT-none",
+        "file": "app/auth.py",
+        "line": 13
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "app/auth.py",
+        "line": 8
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 9,
+    "branch": "demo/python-key-service",
+    "title": "Python: key service (RSA-3072, AES-256-GCM)",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "LOW",
+        "asset": "RSA-3072",
+        "file": "app/keys.py",
+        "line": 9
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 10,
+    "branch": "demo/go-payments-client",
+    "title": "Go: payments client for the legacy acquirer",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "3DES",
+        "file": "go/payments/client.go",
+        "line": 18
+      },
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024",
+        "file": "go/payments/client.go",
+        "line": 24
+      },
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "go/payments/client.go",
+        "line": 13
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 11,
+    "branch": "demo/go-post-quantum-tls",
+    "title": "Go: edge TLS with hybrid post-quantum key exchange",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "INFO",
+        "asset": "TLS 1.3",
+        "file": "go/edge/tls.go",
+        "line": 12
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 12,
+    "branch": "demo/deploy-ssh-key",
+    "title": "Add CI deploy key (public half)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024",
+        "file": "deploy/keys/ci-deploy.pub",
+        "line": 1
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 13,
+    "branch": "demo/java-legacy-card-vault",
+    "title": "Java: card vault encryption for the legacy HSM bridge",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "AES-ECB",
+        "file": "jvm/src/main/java/demo/vault/CardVault.java",
+        "line": 12
+      },
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024",
+        "file": "jvm/src/main/java/demo/vault/CardVault.java",
+        "line": 22
+      },
+      {
+        "severity": "HIGH",
+        "asset": "SHA-1",
+        "file": "jvm/src/main/java/demo/vault/CardVault.java",
+        "line": 18
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 14,
+    "branch": "demo/kotlin-envelope-encryption",
+    "title": "Kotlin: envelope encryption (RSA-OAEP, AES-256-GCM, P-384)",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "INFO",
+        "asset": "AES-GCM",
+        "file": "jvm/src/main/kotlin/demo/envelope/Envelope.kt",
+        "line": 12
+      },
+      {
+        "severity": "LOW",
+        "asset": "ECDSA-P-384",
+        "file": "jvm/src/main/kotlin/demo/envelope/Envelope.kt",
+        "line": 17
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA",
+        "file": "jvm/src/main/kotlin/demo/envelope/Envelope.kt",
+        "line": 10
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 15,
+    "branch": "demo/java-security-legacy-tls",
+    "title": "Re-enable TLS 1.0/1.1 in the JDK policy for legacy clients",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "config/java.security",
+        "line": 3
+      },
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.1",
+        "file": "config/java.security",
+        "line": 3
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 16,
+    "branch": "demo/node-legacy-session",
+    "title": "Node: legacy session tokens and cookie encryption",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "3DES-CBC",
+        "file": "web/server/session.js",
+        "line": 11
+      },
+      {
+        "severity": "HIGH",
+        "asset": "JWT-none",
+        "file": "web/server/session.js",
+        "line": 17
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "web/server/session.js",
+        "line": 7
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 17,
+    "branch": "demo/ts-webcrypto-keys",
+    "title": "TypeScript: browser key generation with WebCrypto",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "LOW",
+        "asset": "ECDSA-P-384",
+        "file": "web/client/keys.ts",
+        "line": 15
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-4096",
+        "file": "web/client/keys.ts",
+        "line": 3
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 18,
+    "branch": "demo/csharp-legacy-payments",
+    "title": "C#: legacy payment token encryption",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "AES-ECB",
+        "file": "dotnet/Payments/LegacyTokens.cs",
+        "line": 12
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "dotnet/Payments/LegacyTokens.cs",
+        "line": 8
+      },
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.1",
+        "file": "dotnet/Payments/LegacyTokens.cs",
+        "line": 19
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 19,
+    "branch": "demo/rust-device-keys",
+    "title": "Rust: device key provisioning for legacy firmware",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "AES-128-ECB",
+        "file": "rust/src/provision.rs",
+        "line": 11
+      },
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024",
+        "file": "rust/src/provision.rs",
+        "line": 7
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 20,
+    "branch": "demo/c-legacy-gateway",
+    "title": "C: TLS gateway for legacy clients",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "3DES-CBC",
+        "file": "c/gateway.c",
+        "line": 6
+      },
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "c/gateway.c",
+        "line": 10
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 21,
+    "branch": "demo/php-legacy-login",
+    "title": "PHP: legacy login and cookie encryption",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "3DES-CBC",
+        "file": "php/login.php",
+        "line": 7
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "php/login.php",
+        "line": 3
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 22,
+    "branch": "demo/ruby-partner-api",
+    "title": "Ruby: partner API signing and token verification",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "JWT-none",
+        "file": "ruby/partner_api.rb",
+        "line": 9
+      },
+      {
+        "severity": "HIGH",
+        "asset": "RSA-1024",
+        "file": "ruby/partner_api.rb",
+        "line": 6
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 23,
+    "branch": "demo/terraform-edge-lb",
+    "title": "Terraform: public load balancer and signing key",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "terraform/edge.tf",
+        "line": 5
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-3072",
+        "file": "terraform/edge.tf",
+        "line": 17
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 24,
+    "branch": "demo/python-etag-heuristic",
+    "title": "Python: ETags for the static file server",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "INFO",
+        "asset": "MD5",
+        "file": "app/static_files.py",
+        "line": 6
+      },
+      {
+        "severity": "INFO",
+        "asset": "SHA-1",
+        "file": "app/static_files.py",
+        "line": 11
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 25,
+    "branch": "demo/repo-cbom-policy",
+    "title": "Repo CBOM policy: SHA-1 accepted for git object ids, RSA raised",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "RSA-3072",
+        "file": "app/git_objects.py",
+        "line": 13
+      }
+    ],
+    "none_new": false,
+    "policy_line": "> ⚖️ Policy: `default` · repo overrides (`.zagware/cbom-policy.yaml`): `RSA` → HIGH, `SHA-1` → none"
+  },
+  {
+    "pr": 26,
+    "branch": "demo/python-crypto-dependencies",
+    "title": "Add crypto dependencies (dependency inventory)",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "libraries": 2
+  },
+  {
+    "pr": 27,
+    "branch": "demo/python-no-false-positives",
+    "title": "Python: warehouse sync (crypto-sounding names, strong crypto only)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 28,
+    "branch": "demo/java-no-false-positives",
+    "title": "Java: Cipher Insights report (crypto-sounding names, strong crypto only)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 29,
+    "branch": "demo/ts-no-false-positives",
+    "title": "TypeScript: Cipher Insights export widget and its WebCrypto test double",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 30,
+    "branch": "demo/csharp-no-false-positives",
+    "title": "C#: Cipher Insights report (crypto-sounding names, strong crypto only)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 31,
+    "branch": "demo/php-no-false-positives",
+    "title": "PHP: Cipher Insights report (crypto-sounding names, strong crypto only)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 32,
+    "branch": "demo/go-no-false-positives",
+    "title": "Go: Cipher Insights report (crypto-sounding names, strong crypto only)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 33,
+    "branch": "demo/python-cache-key-password",
+    "title": "Python: cache LDAP binds; ETags for staff avatars",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "app/directory/ldap_cache.py",
+        "line": 21
+      },
+      {
+        "severity": "INFO",
+        "asset": "MD5",
+        "file": "app/directory/avatars.py",
+        "line": 17
+      }
+    ],
+    "none_new": false,
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 34,
+    "branch": "demo/refactor-legacy-export",
+    "title": "Refactor the Northwind export for the settlement-service split",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 35,
+    "branch": "demo/rename-legacy-export",
+    "title": "Move the Northwind export to app/partners/",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "DES-CBC",
+        "file": "app/partners/northwind_export.py",
+        "line": 26
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "app/partners/northwind_export.py",
+        "line": 21
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 36,
+    "branch": "demo/remove-legacy-export",
+    "title": "Northwind export: drop MD5 link signing and DES (PLAT-2211)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 37,
+    "branch": "demo/polyglot-checkout",
+    "title": "Checkout v2 across services (Python, Go, Java, TypeScript, Ruby)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "3DES-CBC",
+        "file": "jvm/src/main/java/demo/checkout/GiftCardVault.java",
+        "line": 21
+      },
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "go/checkout/fingerprint.go",
+        "line": 14
+      },
+      {
+        "severity": "HIGH",
+        "asset": "SHA-1",
+        "file": "app/checkout/receipts.py",
+        "line": 10
+      },
+      {
+        "severity": "LOW",
+        "asset": "ECDSA",
+        "file": "web/checkout/device-binding.ts",
+        "line": 10
+      },
+      {
+        "severity": "LOW",
+        "asset": "ECDSA-P-256",
+        "file": "web/checkout/device-binding.ts",
+        "line": 6
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 38,
+    "branch": "demo/large-generated-bundle",
+    "title": "Commit the built checkout Lambda bundle",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "not_inspected": [
+      "web/checkout-lambda/dist/handler.js"
+    ],
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 39,
+    "branch": "demo/java-fuzz-corpus",
+    "title": "Add the TlsConfigParser fuzz crash reproducer (FUZZ-219)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "jvm/src/test/resources/fuzz/tls-config/crash-5c1e9a.java",
+        "line": 10
+      }
+    ],
+    "none_new": false,
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 40,
+    "branch": "demo/non-utf8-filename",
+    "title": "Import the logistics partner's customer drop (Latin-1 file name)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "MD5",
+        "file": "app/importers/donn�es_clients.py",
+        "line": 13
+      }
+    ],
+    "none_new": false,
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 41,
+    "branch": "demo/csharp-suppressed-md5",
+    "title": "C#: skip supplier photos we already have (CDN Content-MD5)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 42,
+    "branch": "demo/committed-private-keys",
+    "title": "Dev stack: commit the fake IdP and payments-simulator signing keys",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "LOW",
+        "asset": "ECDSA-P-256",
+        "file": "deploy/dev-stack/payments-webhook.key",
+        "line": 3
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-2048",
+        "file": "deploy/dev-stack/idp-signing.key",
+        "line": 3
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 43,
+    "branch": "demo/go-keccak",
+    "title": "Go: derive Ethereum deposit addresses (Keccak-256)",
+    "check": "pass",
+    "new": [
+      {
+        "severity": "INFO",
+        "asset": "Keccak-256",
+        "file": "go/wallet/address.go",
+        "line": 21
+      }
+    ],
+    "none_new": false,
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 44,
+    "branch": "demo/cloudformation-cloudfront",
+    "title": "CloudFormation: spring campaign site behind CloudFront",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "cloudformation/marketing-site.yaml",
+        "line": 55
+      }
+    ],
+    "none_new": false,
+    "needs": "3.9.1"
+  },
+  {
+    "pr": 45,
+    "branch": "demo/arm-keyvault-appservice",
+    "title": "Azure: partner portal App Service and statement-signing key",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "azure/partner-portal.json",
+        "line": 53
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-2048",
+        "file": "azure/partner-portal.json",
+        "line": 29
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 46,
+    "branch": "demo/gcp-kms-ssl-policy",
+    "title": "GCP: EU storefront SSL policy and Cloud KMS keys",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "TLS 1.0",
+        "file": "terraform/gcp/edge.tf",
+        "line": 30
+      },
+      {
+        "severity": "INFO",
+        "asset": "SHA-256",
+        "file": "terraform/gcp/edge.tf",
+        "line": 17
+      },
+      {
+        "severity": "LOW",
+        "asset": "RSA-2048",
+        "file": "terraform/gcp/edge.tf",
+        "line": 17
+      }
+    ],
+    "none_new": false
+  },
+  {
+    "pr": 47,
+    "branch": "demo/java-bouncycastle-pqc",
+    "title": "Java: post-quantum contract archive (ML-KEM-1024, ML-DSA-87)",
+    "check": "pass",
+    "new": [],
+    "none_new": true
+  },
+  {
+    "pr": 48,
+    "branch": "demo/npm-crypto-dependencies",
+    "title": "Wallet web: add signing, password and JWT dependencies",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "libraries": 6
+  },
+  {
+    "pr": 49,
+    "branch": "demo/go-crypto-dependencies",
+    "title": "Go: encrypted nightly backups with age",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "libraries": 4
+  },
+  {
+    "pr": 50,
+    "branch": "demo/rust-crypto-dependencies",
+    "title": "Rust: seal device configuration bundles",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "libraries": 6
+  },
+  {
+    "pr": 51,
+    "branch": "demo/maven-crypto-dependencies",
+    "title": "Java: partner statements service dependencies",
+    "check": "pass",
+    "new": [],
+    "none_new": true,
+    "libraries": 3
+  },
+  {
+    "pr": 52,
+    "branch": "demo/jwt-none-csharp-php",
+    "title": "Accept unsigned JWTs: internal gateway (C#) and support impersonation (PHP)",
+    "check": "fail",
+    "new": [
+      {
+        "severity": "HIGH",
+        "asset": "JWT-none",
+        "file": "dotnet/Gateway/InternalTokenValidation.cs",
+        "line": 19
+      },
+      {
+        "severity": "HIGH",
+        "asset": "JWT-none",
+        "file": "php/support/impersonation.php",
+        "line": 11
+      }
+    ],
+    "none_new": false
+  }
+]
