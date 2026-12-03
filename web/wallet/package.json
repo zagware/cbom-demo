@@ -1,0 +1,13 @@
+{
+  "name": "@demo/wallet-web",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Browser wallet for the treasury dashboard: signs withdrawal requests with secp256k1 and talks to the API with short-lived JWTs.",
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "bcryptjs": "3.0.2",
+    "jsonwebtoken": "9.0.2",
+    "tweetnacl": "1.0.3"
+  }
+}
