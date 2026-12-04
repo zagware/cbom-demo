@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Partner portal: App Service plus a Key Vault key that signs partner statements. The partner's reconciliation client (Windows Server 2008 R2) cannot negotiate above TLS 1.0, so the site keeps a TLS 1.0 minimum until they upgrade (PARTNER-58)."
+  },
+  "parameters": {
+    "location": { "type": "string", "defaultValue": "[resourceGroup().location]" },
+    "tenantId": { "type": "string", "defaultValue": "[subscription().tenantId]" }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-07-01",
+      "name": "kv-partner-portal",
+      "location": "[parameters('location')]",
+      "properties": {
+        "tenantId": "[parameters('tenantId')]",
+        "sku": { "family": "A", "name": "standard" },
+        "enableRbacAuthorization": true
+      },
+      "resources": [
+        {
+          "type": "keys",
+          "apiVersion": "2023-07-01",
+          "name": "statement-signing",
+          "dependsOn": ["[resourceId('Microsoft.KeyVault/vaults', 'kv-partner-portal')]"],
+          "properties": {
+            "kty": "RSA",
+            "keySize": 2048,
+            "keyOps": ["sign", "verify"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2023-12-01",
+      "name": "plan-partner-portal",
+      "location": "[parameters('location')]",
+      "sku": { "name": "P1v3" }
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2023-12-01",
+      "name": "app-partner-portal",
+      "location": "[parameters('location')]",
+      "dependsOn": ["[resourceId('Microsoft.Web/serverfarms', 'plan-partner-portal')]"],
+      "properties": {
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', 'plan-partner-portal')]",
+        "httpsOnly": true,
+        "siteConfig": {
+          "minTlsVersion": "1.0",
+          "ftpsState": "Disabled"
+        }
+      }
+    }
+  ]
+}
