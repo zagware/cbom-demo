@@ -1,3 +1,8 @@
 # Zagware Scanner — Suppressions
 # Findings listed here are excluded from the PR diff. See
 # https://github.com/zagware/zagware-scanner#suppressions
+
+# MD5 (algorithm) in dotnet/Catalog/ImageDedup.cs: CDN Content-MD5 image dedupe.
+- id: d2e3ada867b7318a6e59c3195bb11693e95e89da048745001b8ebe1828c95b07
+  reason: "Image dedupe against the CDN's Content-MD5; not a security control. Accepted by security review SR-351."
+  expires: "2027-12-31"
