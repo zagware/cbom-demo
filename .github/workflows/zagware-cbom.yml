@@ -1,6 +1,6 @@
 # Zagware scanner with the CBOM engine enabled, built from a pinned
-# zagware-scanner commit (3.6.0 is not published to GHCR yet). Bump SCANNER_REF
-# to test a newer scanner build end to end.
+# zagware-scanner commit so an unreleased build can be tested end to end
+# before it is tagged. Bump SCANNER_REF to test a newer scanner build.
 #
 # - push to main: builds the scanner image only, to warm the GHA layer cache
 #   that pull requests read (PR-scoped caches are not shared between PRs).
@@ -29,7 +29,7 @@ permissions:
 
 env:
   SCANNER_REPO: zagware/zagware-scanner
-  SCANNER_REF: 01f2162d6ca56ddebce54f87824add558cef6098 # feat/cbom-391 (zagware-scanner#31)
+  SCANNER_REF: 2315ffde95aed9023851728ad966953c2da632de # v3.9.1
   IMAGE: zagware-scanner:under-test
 
 jobs:
