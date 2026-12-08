@@ -29,7 +29,7 @@ permissions:
 
 env:
   SCANNER_REPO: zagware/zagware-scanner
-  SCANNER_REF: 1dd393e53d62425cb03d3e1bb88b7c180afc67eb # feat/cbom-3.10 (PR #34, 3.10.0 candidate)
+  SCANNER_REF: a51883b649b8160cbf37c1310e4cbf88db558118 # v3.10.0
   IMAGE: zagware-scanner:under-test
 
 jobs:
