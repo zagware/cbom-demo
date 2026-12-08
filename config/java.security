@@ -1,0 +1,5 @@
+# JDK security policy override shipped with the payments service.
+# TLSv1 and TLSv1.1 were removed from the disabled list for the legacy POS fleet.
+jdk.tls.disabledAlgorithms=SSLv3, DTLSv1.0, RC4, DES, MD5withRSA, \
+    DH keySize < 1024, EC keySize < 224, 3DES_EDE_CBC, anon, NULL, \
+    ECDH
