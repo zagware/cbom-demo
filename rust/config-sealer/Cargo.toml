@@ -1,0 +1,12 @@
+[package]
+name = "config-sealer"
+version = "0.2.0"
+edition = "2021"
+description = "Seals device configuration bundles before they are pushed to the fleet."
+publish = false
+
+[dependencies]
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+hmac = "0.12"
+sha2 = "0.10"
